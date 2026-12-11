@@ -16,6 +16,7 @@ export const ROUTES = {
     POKEDEX: "pokedex",
     DYR_CALCULATOR: "calculadora-de-debilidades-y-resistencias",
     STATS_PKM_CALCULATOR: "calculadora-de-caracteristicas",
+    PKM_MAS_USADOS: "pokemon-mas-usados",
     ADVANCED_SEARCH: "buscador-avanzado"
 };
 
@@ -47,6 +48,11 @@ export function pokemonRoute(slug = "")
 export function pokedexRoute(slug = "")
 {
     return slug ? `/${ROUTES.POKEDEX}/${slug}` : `/${ROUTES.POKEDEX}`;
+}
+
+export function pkmMasUsadosRoute(slug = "")
+{
+    return slug ? `/${ROUTES.PKM_MAS_USADOS}/${slug}` : `/${ROUTES.PKM_MAS_USADOS}`;
 }
 
 // -------------- RUTAS - FIN -------------- 

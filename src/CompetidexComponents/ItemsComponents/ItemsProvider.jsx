@@ -801,6 +801,7 @@ export function ItemsProvider({ children, preloadCount = 0, warmConcurrency = 5 
       index,
       loadingIndex,
       itemMapReady,
+      itemMap: itemMapRef.current || {},
       advancedItemsItems,
 
       getItem,

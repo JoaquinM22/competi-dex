@@ -1,6 +1,7 @@
 ﻿//** src\CompetidexComponents\PokemonComponents\VistaPokemon\DataPokemon\ListaMovimientosPkm\ListaMovimientosPkm.js
 
 import React, { useMemo, useState, useRef, useEffect, useCallback } from "react";
+import { IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import { FaLocationArrow } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { getMoveClassIcon, getMoveClassLabelEs, getMoveClassMeta, getTypeMeta } from "../../../../../utils/competidexMeta";
@@ -773,7 +774,7 @@ export default function ListaMovimientosPkm({
             disabled={!findMatches.length}
             title="Anterior (Shift+Enter)"
           >
-            ↑
+            <IoIosArrowUp />
           </button>
 
           <button
@@ -783,7 +784,7 @@ export default function ListaMovimientosPkm({
             disabled={!findMatches.length}
             title="Siguiente (Enter)"
           >
-            ↓
+            <IoIosArrowDown />
           </button>
 
           <button

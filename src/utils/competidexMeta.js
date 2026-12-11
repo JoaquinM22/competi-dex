@@ -4,7 +4,8 @@ import {
   officialArtworkUrl,
   shinyArtworkUrl,
   homeArtworkUrl,
-  homeShinyArtworkUrl
+  homeShinyArtworkUrl,
+  SMOGON_STATS
 } from "../config/endpoints";
 
 
@@ -22,6 +23,7 @@ export const ERROR_404_SPRITE_IMG = "/assets/error_404_Pkm_pixelArt.png";
 export const POKE_DOLLAR_IMG = "/assets/poke_dollar.png";
 export const SHINY_ICON_IMG = "/assets/shiny_icon.png";
 export const PIKACHU_RUNING_GIF = "/assets/gif-pikachu-runing.webp";
+export const SMOGON_LOGO = "/assets/smogon_logo.png";
 export const ADVANCED_SEARCH_SESSION_STORAGE_KEY = "competidex:advancedSearch:lastUrlByTab";
 
 // -------------- UBICACIONES DE FOTOS - FIN -------------- 
@@ -35,6 +37,31 @@ export function formatNumberWithDots(value)
   if(!Number.isFinite(raw)) return "0";
 
   return Math.trunc(raw).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+export function formatNumberWithDotsAndDecimals(value)
+{
+  const raw = Number(value);
+
+  if(!Number.isFinite(raw))
+  {
+    return "0";
+  }
+
+  const fixed = raw.toFixed(2);
+  const [integerPart, decimalPart] = fixed.split(".");
+
+  const formattedInteger = integerPart.replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    "."
+  );
+
+  if(decimalPart === "00")
+  {
+    return formattedInteger;
+  }
+
+  return `${formattedInteger},${decimalPart}`;
 }
 
 // -------------- FUNCIONES AUXILIARES - FIN -------------- 
@@ -826,6 +853,13 @@ export const TYPES_META =
     "labelEs": "Hada",
     "color": "#DD65DD",
     "icon": "/assets/typesIcons/fairy.svg"
+  },
+  "stellar": {
+    "order": 19,
+    "apiKey": "stellar",
+    "labelEs": "Astral",
+    "color": "stellarColor",
+    "icon": "/assets/typesIcons/stellar.png"
   }
 };
 
@@ -849,7 +883,8 @@ export const TYPES_ES_TO_KEY_MAP =
   "Dragón": "dragon",
   "Siniestro": "dark",
   "Acero": "steel",
-  "Hada": "fairy"
+  "Hada": "fairy",
+  "Astral": "stellar"
 };
 
 export function normalizeTypeKey(input)
@@ -4132,9 +4167,9 @@ export const DISPLAY_ES_NAME_SPECIAL_PKM_BY_KEY =
   "flabebe": "Flabebé",
 
   // Formas Tauros
-  "tauros-paldea-aqua-breed": "Tauros de Paldea variedad acuática",
-  "tauros-paldea-blaze-breed": "Tauros de Paldea variedad ardiente",
-  "tauros-paldea-combat-breed": "Tauros de Paldea variedad combatiente",
+  "tauros-paldea-aqua-breed": "Tauros de Paldea Variedad Acuática",
+  "tauros-paldea-blaze-breed": "Tauros de Paldea Variedad Ardiente",
+  "tauros-paldea-combat-breed": "Tauros de Paldea Variedad Combatiente",
 
   // Formas Ursaluna
   "ursaluna": "Ursaluna",
@@ -4221,8 +4256,8 @@ export const DISPLAY_ES_NAME_SPECIAL_PKM_BY_KEY =
   "zamazenta-crowned": "Zamazenta Escudo Supremo",
 
   // Formas Necrozma
-  "necrozma-dusk": "Necrozma melena crepuscular",
-  "necrozma-dawn": "Necrozma alas del alba",
+  "necrozma-dusk": "Necrozma Melena Crepuscular",
+  "necrozma-dawn": "Necrozma Alas del Alba",
   "necrozma-ultra": "Ultra-Necrozma",
 
   // Formas Zygarde
@@ -4311,7 +4346,7 @@ export const DISPLAY_ES_NAME_SPECIAL_PKM_BY_KEY =
   "morpeko-full-belly": "Morpeko",
 
   // Formas Palafin
-  "palafin-zero": "Palafin Forma ingenua",
+  "palafin-zero": "Palafin Forma Ingenua",
   "palafin-hero": "Palafin Forma Heroica",
   
   // Formas Magearna
@@ -10431,8 +10466,8 @@ export const FORMAS_PKM_META =
       {
         "apiKey": "necrozma-ultra",
         "desc": (
-          "Adquiere esta forma al equiparle a Necrozma melena crepuscular o a Necrozma alas " +
-          "del alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
+          "Adquiere esta forma al equiparle a Necrozma Melena Crepuscular o a Necrozma Alas " +
+          "del Alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
         ),
         "color": getColorPkmByKey("necrozma-ultra"),
         "needFetch": true,
@@ -10473,8 +10508,8 @@ export const FORMAS_PKM_META =
       {
         "apiKey": "necrozma-ultra",
         "desc": (
-          "Adquiere esta forma al equiparle a Necrozma melena crepuscular o a Necrozma alas " +
-          "del alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
+          "Adquiere esta forma al equiparle a Necrozma Melena Crepuscular o a Necrozma Alas " +
+          "del Alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
         ),
         "color": getColorPkmByKey("necrozma-ultra"),
         "needFetch": true,
@@ -10515,8 +10550,8 @@ export const FORMAS_PKM_META =
       {
         "apiKey": "necrozma-ultra",
         "desc": (
-          "Adquiere esta forma al equiparle a Necrozma melena crepuscular o a Necrozma alas " +
-          "del alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
+          "Adquiere esta forma al equiparle a Necrozma Melena Crepuscular o a Necrozma Alas " +
+          "del Alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
         ),
         "color": getColorPkmByKey("necrozma-ultra"),
         "needFetch": true,
@@ -10557,8 +10592,8 @@ export const FORMAS_PKM_META =
       {
         "apiKey": "necrozma-ultra",
         "desc": (
-          "Adquiere esta forma al equiparle a Necrozma melena crepuscular o a Necrozma alas " +
-          "del alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
+          "Adquiere esta forma al equiparle a Necrozma Melena Crepuscular o a Necrozma Alas " +
+          "del Alba un Ultranecrostal Z y sufrir el fenómeno de Ultraexplosión durante un combate."
         ),
         "color": getColorPkmByKey("necrozma-ultra"),
         "needFetch": true,
@@ -21229,7 +21264,7 @@ export function buildPkmFiltersMeta({ abilityOptions = [], categoryPkmOptions = 
       "description": "Tipo",
       "type": "enum",
       "groupKey": "principalData",
-      "options": buildFilterTypesOptionsFromMeta(TYPES_META, ["unknown", "ninguno"])
+      "options": buildFilterTypesOptionsFromMeta(TYPES_META, ["unknown", "ninguno", "stellar"])
     },
     {
       "field": "abilities",
@@ -21637,7 +21672,7 @@ export function buildMovsFiltersMeta()
       "description": "Tipo",
       "type": "enum",
       "groupKey": "principalData",
-      "options": buildFilterTypesOptionsFromMeta(TYPES_META, ["unknown", "ninguno"])
+      "options": buildFilterTypesOptionsFromMeta(TYPES_META, ["unknown", "ninguno", "stellar"])
     },
     {
       "field": "damage_class",
@@ -22249,3 +22284,1323 @@ export function getLanguageReactFlagCode(input)
   return getLanguageMeta(input)?.reactFlagCode || [];
 }
 // ---------------- DATOS META IDIOMAS POKEMON - FIN ---------------- 
+
+
+// -------------- FORMATOS META (SMOGON) - INICIO --------------
+
+export const SMOGON_TIERS_META =
+[
+  {
+    key: "championsbattlestadiumsingles",
+    labelEs: "Champions Battle Stadium Singles",
+    enabled: true,
+    order: 59
+  },
+  {
+    key: "championsou",
+    labelEs: "Champions OU (OverUsed)",
+    enabled: true,
+    order: 58
+  },
+  {
+    key: "championsvgc2026",
+    labelEs: "Champions VGC 2026",
+    enabled: true,
+    order: 57
+  },
+  {
+    key: "anythinggoes",
+    labelEs: "AG (Anything Goes)",
+    enabled: true,
+    order: 56
+  },
+  {
+    key: "ubers",
+    labelEs: "Ubers",
+    enabled: true,
+    order: 55
+  },
+    {
+    key: "ubersuu",
+    labelEs: "Ubers UU (UnderUsed)",
+    enabled: true,
+    order: 54
+  },
+  {
+    key: "ou",
+    labelEs: "OU (OverUsed)",
+    enabled: true,
+    order: 53
+  },
+  {
+    key: "uu",
+    labelEs: "UU (UnderUsed)",
+    enabled: true,
+    order: 52
+  },
+  {
+    key: "ru",
+    labelEs: "RU (RarelyUsed)",
+    enabled: true,
+    order: 51
+  },
+  {
+    key: "nu",
+    labelEs: "NU (NeverUsed)",
+    enabled: true,
+    order: 50
+  },
+  {
+    key: "pu",
+    labelEs: "PU",
+    enabled: true,
+    order: 49
+  },
+  {
+    key: "zu",
+    labelEs: "ZU (ZeroUsed)",
+    enabled: true,
+    order: 48
+  },
+  {
+    key: "lc",
+    labelEs: "LC (Little Cup)",
+    enabled: true,
+    order: 47
+  },
+  {
+    key: "1v1",
+    labelEs: "Single Battle",
+    enabled: true,
+    order: 46
+  },
+  {
+    key: "2v2doubles",
+    labelEs: "Double Battle",
+    enabled: true,
+    order: 45
+  },
+  {
+    key: "doublesou",
+    labelEs: "Double OU (OverUsed)",
+    enabled: true,
+    order: 44
+  },
+  {
+    key: "monotype",
+    labelEs: "Monotype",
+    enabled: true,
+    order: 43
+  },
+  {
+    key: "letsgoou",
+    labelEs: "Let's Go OU (OverUsed)",
+    enabled: true,
+    order: 42
+  },
+  {
+    key: "mixandmega",
+    labelEs: "Mix & Mega",
+    enabled: true,
+    order: 41
+  },
+  {
+    key: "vgc2026",
+    labelEs: "VGC 2026",
+    enabled: true,
+    order: 40
+  },
+  {
+    key: "vgc2025",
+    labelEs: "VGC 2025",
+    enabled: true,
+    order: 39
+  },
+  {
+    key: "vgc2024",
+    labelEs: "VGC 2024",
+    enabled: true,
+    order: 38
+  },
+  {
+    key: "vgc2023",
+    labelEs: "VGC 2023",
+    enabled: true,
+    order: 37
+  },
+  {
+    key: "vgc2022",
+    labelEs: "VGC 2022",
+    enabled: true,
+    order: 36
+  },
+  {
+    key: "vgc2021",
+    labelEs: "VGC 2021",
+    enabled: true,
+    order: 35
+  },
+  {
+    key: "vgc2020",
+    labelEs: "VGC 2020",
+    enabled: true,
+    order: 34
+  },
+  {
+    key: "vgc2019",
+    labelEs: "VGC 2019",
+    enabled: true,
+    order: 33
+  },
+  {
+    key: "vgc2018",
+    labelEs: "VGC 2018",
+    enabled: true,
+    order: 32
+  },
+  {
+    key: "vgc2017",
+    labelEs: "VGC 2017",
+    enabled: true,
+    order: 31
+  },
+  {
+    key: "vgc2016",
+    labelEs: "VGC 2016",
+    enabled: true,
+    order: 30
+  },
+  {
+    key: "vgc2013",
+    labelEs: "VGC 2013",
+    enabled: true,
+    order: 29
+  },
+  {
+    key: "vgc2011",
+    labelEs: "VGC 2011",
+    enabled: true,
+    order: 28
+  },
+  {
+    key: "vgc2009",
+    labelEs: "VGC 2009",
+    enabled: true,
+    order: 27
+  },
+  {
+    key: "nationaldex",
+    labelEs: "National Dex",
+    enabled: true,
+    order: 26
+  },
+  {
+    key: "nationaldexag",
+    labelEs: "National Dex AG (Anything Goes)",
+    enabled: true,
+    order: 25
+  },
+  {
+    key: "nationaldexdoubles",
+    labelEs: "National Dex Doubles",
+    enabled: true,
+    order: 24
+  },
+  {
+    key: "nationaldexmonotype",
+    labelEs: "National Dex Monotype",
+    enabled: true,
+    order: 23
+  },
+  {
+    key: "nationaldexru",
+    labelEs: "National Dex RU (RarelyUsed)",
+    enabled: true,
+    order: 22
+  },
+  {
+    key: "nationaldexubers",
+    labelEs: "National Dex Ubers",
+    enabled: true,
+    order: 21
+  },
+  {
+    key: "nationaldexuu",
+    labelEs: "National Dex UU (UnderUsed)",
+    enabled: true,
+    order: 20
+  },
+  {
+    key: "partnersincrime",
+    labelEs: "Partners in Crime",
+    enabled: true,
+    order: 19
+  },
+  {
+    key: "inheritance",
+    labelEs: "Inheritance",
+    enabled: true,
+    order: 18
+  },
+  {
+    key: "stabmons",
+    labelEs: "STAB Mons.",
+    enabled: true,
+    order: 17
+  },
+  {
+    key: "godlygift",
+    labelEs: "GG (GodlyGift)",
+    enabled: true,
+    order: 16
+  },
+  {
+    key: "camomons",
+    labelEs: "Camomons",
+    enabled: true,
+    order: 15
+  },
+  {
+    key: "bdspou",
+    labelEs: "BD/SP OU (OverUsed)",
+    enabled: true,
+    order: 14
+  },
+  {
+    key: "battlestadiumsingles",
+    labelEs: "Battle Stadium Singles",
+    enabled: true,
+    order: 13
+  },
+  {
+    key: "battlestadiumdoubles",
+    labelEs: "Battle Stadium Doubles",
+    enabled: true,
+    order: 12
+  },
+  {
+    key: "purehackmons",
+    labelEs: "Pure Hackmons",
+    enabled: true,
+    order: 11
+  },
+  {
+    key: "cap",
+    labelEs: "CAP (Create-A-Pokémon)",
+    enabled: true,
+    order: 10
+  },
+  {
+    key: "battlespottriples",
+    labelEs: "Battle Spot Triples",
+    enabled: true,
+    order: 9
+  },
+  {
+    key: "battlespotdoubles",
+    labelEs: "Battle Spot Doubles",
+    enabled: true,
+    order: 8
+  },
+  {
+    key: "battlespotsingles",
+    labelEs: "Battle Spot Singles",
+    enabled: true,
+    order: 7
+  },
+  {
+    key: "balancedhackmons",
+    labelEs: "Balanced Hackmons",
+    enabled: true,
+    order: 6
+  },
+  {
+    key: "almostanyability",
+    labelEs: "AAA (Almost Any Ability)",
+    enabled: true,
+    order: 5
+  },
+  {
+    key: "tradebacksou",
+    labelEs: "Tradebacks OU (OverUsed)",
+    enabled: true,
+    order: 4
+  },
+  {
+    key: "stadiumou",
+    labelEs: "Stadium OU (OverUsed)",
+    enabled: true,
+    order: 3
+  },
+  {
+    key: "nintendocup1997",
+    labelEs: "Nintendo Cup 1997",
+    enabled: true,
+    order: 2
+  },
+  {
+    key: "nc1997",
+    labelEs: "Nintendo Cup 1997",
+    enabled: true,
+    order: 1
+  }
+];
+
+export const SMOGON_GENERATIONS_META =
+[
+  {
+    key: "1",
+    labelEs: getGenerationLabelEs("generation-i"),
+    icon: getGenerationIcon("generation-i"),
+    enabled: true,
+    order: 1
+  },
+  {
+    key: "2",
+    labelEs: getGenerationLabelEs("generation-ii"),
+    icon: getGenerationIcon("generation-ii"),
+    enabled: true,
+    order: 2
+  },
+  {
+    key: "3",
+    labelEs: getGenerationLabelEs("generation-iii"),
+    icon: getGenerationIcon("generation-iii"),
+    enabled: true,
+    order: 3
+  },
+  {
+    key: "4",
+    labelEs: getGenerationLabelEs("generation-iv"),
+    icon: getGenerationIcon("generation-iv"),
+    enabled: true,
+    order: 4
+  },
+  {
+    key: "5",
+    labelEs: getGenerationLabelEs("generation-v"),
+    icon: getGenerationIcon("generation-v"),
+    enabled: true,
+    order: 5
+  },
+  {
+    key: "6",
+    labelEs: getGenerationLabelEs("generation-vi"),
+    icon: getGenerationIcon("generation-vi"),
+    enabled: true,
+    order: 6
+  },
+  {
+    key: "7",
+    labelEs: getGenerationLabelEs("generation-vii"),
+    icon: getGenerationIcon("generation-vii"),
+    enabled: true,
+    order: 7
+  },
+  {
+    key: "8",
+    labelEs: getGenerationLabelEs("generation-viii"),
+    icon: getGenerationIcon("generation-viii"),
+    enabled: true,
+    order: 8
+  },
+  {
+    key: "9",
+    labelEs: getGenerationLabelEs("generation-ix"),
+    icon: getGenerationIcon("generation-ix"),
+    enabled: true,
+    order: 9
+  }
+];
+
+export async function getSmogonStatsFormatsMeta(statsIndex = null)
+{
+  if(!statsIndex)
+  {
+    const response = await fetch(SMOGON_STATS.index());
+
+    if(!response.ok)
+    {
+      throw new Error("No se pudo obtener el índice de estadísticas de Smogon");
+    }
+
+    statsIndex = await response.json();
+  }
+
+  const availableKeys = Object.keys(statsIndex);
+
+  const enabledGenerations = SMOGON_GENERATIONS_META.filter(
+    (generation) => generation.enabled
+  );
+
+  const enabledTiers = SMOGON_TIERS_META.filter(
+    (tier) => tier.enabled
+  );
+
+  // Combinaciones definidas manualmente en los metadatos
+  const provisionalFormats = enabledGenerations.flatMap((generation) =>
+    enabledTiers.map((tier) => ({
+      key: `gen${generation.key}${tier.key}.json`,
+      generationKey: generation.key,
+      generationLabelEs: generation.labelEs,
+      generationIcon: generation.icon,
+      orderGen: generation.order,
+      tierKey: tier.key,
+      tierLabelEs: tier.labelEs,
+      orderTier: tier.order,
+      enabled: true
+    }))
+  );
+
+
+  const provisionalByKey = new Map(
+    provisionalFormats.map((format) => [format.key, format])
+  );
+
+  const formats = availableKeys
+    .filter((key) => /^gen\d+.+\.json$/i.test(key))
+    .map((key) =>
+    {
+      const provisionalFormat = provisionalByKey.get(key);
+
+      // Si la combinación ya estaba definida manualmente
+      if(provisionalFormat)
+      {
+        return provisionalFormat;
+      }
+
+      // Extrae generación y tier desde claves como gen9vgc2024.json
+      const match = key.match(/^gen(\d+)(.+)\.json$/i);
+
+      if(!match)
+      {
+        return null;
+      }
+
+      const [, generationKey, tierKey] = match;
+
+      const generation = SMOGON_GENERATIONS_META.find(
+        (item) => item.key === generationKey
+      );
+
+      if(!generation || !generation.enabled)
+      {
+        return null;
+      }
+
+      const tier = SMOGON_TIERS_META.find(
+        (item) => item.key.toLowerCase() === tierKey.toLowerCase()
+      );
+
+      return {
+        key,
+        generationKey,
+        generationLabelEs: generation.labelEs,
+        generationIcon: generation.icon,
+        orderGen: generation.order,
+        tierKey: tier?.key || tierKey,
+        tierLabelEs: tier?.labelEs || tierKey.toUpperCase(),
+        orderTier: tier?.order ?? null,
+        enabled: true
+      };
+
+    })
+    .filter(Boolean);
+
+  return formats.sort((a, b) =>
+  {
+    const generationComparison = Number(b.generationKey) - Number(a.generationKey);
+
+    if(generationComparison !== 0)
+    {
+      return generationComparison;
+    }
+
+    return a.tierLabelEs.localeCompare(b.tierLabelEs);
+  });
+
+}
+
+// -------------- FORMATOS META (SMOGON) - FIN --------------
+
+
+// -------------- PARCHES NOMBRES (SMOGON) - INICIO --------------
+
+export const SMOGON_POKEMON_PATCH =
+{
+  // Arceus
+  "Arceus-Bug":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("bug")),
+    "typesPkm": ["bug"]
+  },
+  "Arceus-Dark":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("dark")),
+    "typesPkm": ["dark"]
+  },
+  "Arceus-Dragon":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("dragon")),
+    "typesPkm": ["dragon"]
+  },
+  "Arceus-Electric":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("electric")),
+    "typesPkm": ["electric"]
+  },
+  "Arceus-Fairy":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("fairy")),
+    "typesPkm": ["fairy"]
+  },
+  "Arceus-Fighting":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("fighting")),
+    "typesPkm": ["fighting"]
+  },
+  "Arceus-Fire":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("fire")),
+    "typesPkm": ["fire"]
+  },
+  "Arceus-Flying":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("flying")),
+    "typesPkm": ["flying"]
+  },
+  "Arceus-Ghost":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("ghost")),
+    "typesPkm": ["ghost"]
+  },
+  "Arceus-Grass":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("grass")),
+    "typesPkm": ["grass"]
+  },
+  "Arceus-Ground":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("ground")),
+    "typesPkm": ["ground"]
+  },
+  "Arceus-Ice":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("ice")),
+    "typesPkm": ["ice"]
+  },
+  "Arceus-Poison":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("poison")),
+    "typesPkm": ["poison"]
+  },
+  "Arceus-Psychic":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("psychic")),
+    "typesPkm": ["psychic"]
+  },
+  "Arceus-Rock":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("rock")),
+    "typesPkm": ["rock"]
+  },
+  "Arceus-Steel":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("steel")),
+    "typesPkm": ["steel"]
+  },
+  "Arceus-Water":
+  {
+    "apiKeyPokeAPI": "arceus",
+    "displayES": ("Arceus Tipo " + getTypeLabelEs("water")),
+    "typesPkm": ["water"]
+  },
+
+  // Silvally
+  "Silvally-Dark":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("dark")),
+    "typesPkm": ["dark"]
+  },
+  "Silvally-Dragon":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("dragon")),
+    "typesPkm": ["dragon"]
+  },
+  "Silvally-Electric":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("electric")),
+    "typesPkm": ["electric"]
+  },
+  "Silvally-Fairy":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("fairy")),
+    "typesPkm": ["fairy"]
+  },
+  "Silvally-Fighting":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("fighting")),
+    "typesPkm": ["fighting"]
+  },
+  "Silvally-Fire":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("fire")),
+    "typesPkm": ["fire"]
+  },
+  "Silvally-Flying":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("flying")),
+    "typesPkm": ["flying"]
+  },
+  "Silvally-Ghost":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("ghost")),
+    "typesPkm": ["ghost"]
+  },
+  "Silvally-Grass":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("grass")),
+    "typesPkm": ["grass"]
+  },
+  "Silvally-Ground":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("ground")),
+    "typesPkm": ["ground"]
+  },
+  "Silvally-Ice":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("ice")),
+    "typesPkm": ["ice"]
+  },
+  "Silvally-Poison":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("poison")),
+    "typesPkm": ["poison"]
+  },
+  "Silvally-Psychic":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("psychic")),
+    "typesPkm": ["psychic"]
+  },
+  "Silvally-Rock":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("rock")),
+    "typesPkm": ["rock"]
+  },
+  "Silvally-Steel":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("steel")),
+    "typesPkm": ["steel"]
+  },
+  "Silvally-Water":
+  {
+    "apiKeyPokeAPI": "silvally",
+    "displayES": ("Silvally Disco " + getTypeLabelEs("water")),
+    "typesPkm": ["water"]
+  },
+
+  // Pokes Comunes
+  "Aegislash":
+  {
+    "apiKeyPokeAPI": "aegislash-blade"
+  },
+  "Basculegion":
+  {
+    "apiKeyPokeAPI": "basculegion-male"
+  },
+  "Basculegion-F":
+  {
+    "apiKeyPokeAPI": "basculegion-female"
+  },
+  "Basculin":
+  {
+    "apiKeyPokeAPI": "basculin-red-striped"
+  },
+  "Darmanitan":
+  {
+    "apiKeyPokeAPI": "darmanitan-standard"
+  },
+  "Darmanitan-Galar":
+  {
+    "apiKeyPokeAPI": "darmanitan-galar-standard"
+  },
+  "Deoxys":
+  {
+    "apiKeyPokeAPI": "deoxys-normal"
+  },
+  "Dudunsparce":
+  {
+    "apiKeyPokeAPI": "dudunsparce-two-segment"
+  },
+  "Eiscue":
+  {
+    "apiKeyPokeAPI": "eiscue-ice"
+  },
+  "Enamorus":
+  {
+    "apiKeyPokeAPI": "enamorus-incarnate"
+  },
+  "Frillish":
+  {
+    "apiKeyPokeAPI": "frillish-male"
+  },
+  "Giratina":
+  {
+    "apiKeyPokeAPI": "giratina-altered"
+  },
+  "Gourgeist":
+  {
+    "apiKeyPokeAPI": "gourgeist-average"
+  },
+  "Indeedee":
+  {
+    "apiKeyPokeAPI": "indeedee-male"
+  },
+  "Indeedee-F":
+  {
+    "apiKeyPokeAPI": "indeedee-female"
+  },
+  "Jellicent":
+  {
+    "apiKeyPokeAPI": "jellicent-male"
+  },
+  "Keldeo":
+  {
+    "apiKeyPokeAPI": "keldeo-ordinary"
+  },
+  "Landorus":
+  {
+    "apiKeyPokeAPI": "landorus-incarnate"
+  },
+  "Lycanroc":
+  {
+    "apiKeyPokeAPI": "lycanroc-midday"
+  },
+  "Marowak-Alola-Totem":
+  {
+    "apiKeyPokeAPI": "marowak-alola",
+    "displayES": "Marowak de Alola Dominante"
+  },
+  "Maushold":
+  {
+    "apiKeyPokeAPI": "maushold-family-of-four"
+  },
+  "Meloetta":
+  {
+    "apiKeyPokeAPI": "meloetta-aria"
+  },
+  "Meowstic":
+  {
+    "apiKeyPokeAPI": "meowstic-male"
+  },
+  "Meowstic-F-Mega":
+  {
+    "apiKeyPokeAPI": "meowstic-female-mega"
+  },
+  "Meowstic-M-Mega":
+  {
+    "apiKeyPokeAPI": "meowstic-male-mega"
+  },
+  "Mimikyu":
+  {
+    "apiKeyPokeAPI": "mimikyu-disguised"
+  },
+  "Mimikyu-Totem":
+  {
+    "apiKeyPokeAPI": "mimikyu-disguised",
+    "displayES": "Mimikyu Dominante"
+  },
+  "Minior":
+  {
+    "apiKeyPokeAPI": "minior-red-meteor"
+  },
+  "Morpeko":
+  {
+    "apiKeyPokeAPI": "morpeko-full-belly"
+  },
+  "Necrozma-Dawn-Wings":
+  {
+    "apiKeyPokeAPI": "necrozma-dawn"
+  },
+  "Necrozma-Dusk-Mane":
+  {
+    "apiKeyPokeAPI": "necrozma-dusk"
+  },
+  "Ogerpon-Cornerstone":
+  {
+    "apiKeyPokeAPI": "ogerpon-cornerstone-mask"
+  },
+  "Ogerpon-Hearthflame":
+  {
+    "apiKeyPokeAPI": "ogerpon-hearthflame-mask"
+  },
+  "Ogerpon-Wellspring":
+  {
+    "apiKeyPokeAPI": "ogerpon-wellspring-mask"
+  },
+  "Oinkologne":
+  {
+    "apiKeyPokeAPI": "oinkologne-male"
+  },
+  "Oinkologne-F":
+  {
+    "apiKeyPokeAPI": "oinkologne-female"
+  },
+  "Oricorio":
+  {
+    "apiKeyPokeAPI": "oricorio-baile"
+  },
+  "Palafin":
+  {
+    "apiKeyPokeAPI": "palafin-hero"
+  },
+  "Pikachu-Sinnoh":
+  {
+    "apiKeyPokeAPI": "pikachu",
+    "idPokeAPI": 10096,
+    "displayES": "Pikachu (Gorra Sinnoh)"
+  },
+  "Pumpkaboo":
+  {
+    "apiKeyPokeAPI": "pumpkaboo-average"
+  },
+  "Pyroar":
+  {
+    "apiKeyPokeAPI": "pyroar-male"
+  },
+  "Shaymin":
+  {
+    "apiKeyPokeAPI": "shaymin-sky"
+  },
+  "Squawkabilly":
+  {
+    "apiKeyPokeAPI": "squawkabilly-green-plumage"
+  },
+  "Tatsugiri":
+  {
+    "apiKeyPokeAPI": "tatsugiri-curly"
+  },
+  "Tauros-Paldea-Aqua":
+  {
+    "apiKeyPokeAPI": "tauros-paldea-aqua-breed"
+  },
+  "Tauros-Paldea-Blaze":
+  {
+    "apiKeyPokeAPI": "tauros-paldea-blaze-breed"
+  },
+  "Tauros-Paldea-Combat":
+  {
+    "apiKeyPokeAPI": "tauros-paldea-combat-breed"
+  },
+  "Tauros-Paldea-Fire":
+  {
+    "apiKeyPokeAPI": "tauros-paldea-blaze-breed"
+  },
+  "Tauros-Paldea-Water":
+  {
+    "apiKeyPokeAPI": "tauros-paldea-aqua-breed"
+  },
+  "Thundurus":
+  {
+    "apiKeyPokeAPI": "thundurus-incarnate"
+  },
+  "Tornadus":
+  {
+    "apiKeyPokeAPI": "tornadus-incarnate"
+  },
+  "Toxtricity":
+  {
+    "apiKeyPokeAPI": "toxtricity-amped"
+  },
+  "Urshifu":
+  {
+    "apiKeyPokeAPI": "urshifu-single-strike"
+  },
+  "Wishiwashi":
+  {
+    "apiKeyPokeAPI": "wishiwashi-school"
+  },
+  "Wormadam":
+  {
+    "apiKeyPokeAPI": "wormadam-plant"
+  },
+  "Zygarde":
+  {
+    "apiKeyPokeAPI": "zygarde-50"
+  },
+  "Sirfetch’d":
+  {
+    "apiKeyPokeAPI": "sirfetchd"
+  },
+
+  // FAKEMONS
+  "Arghonaut": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "fighting"],
+    "spritePath": "/assets/smogonFakemons/Arghonaut.png"
+  },
+  "Aurumoth": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["bug", "psychic"],
+    "spritePath": "/assets/smogonFakemons/Aurumoth.png"
+  },
+  "Astrolotl": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fire", "dragon"],
+    "spritePath": "/assets/smogonFakemons/Astrolotl.png"
+  },
+  "Brattler": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["dark", "grass"],
+    "spritePath": "/assets/smogonFakemons/Brattler.png"
+  },
+  "Breezi": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["poison", "flying"],
+    "spritePath": "/assets/smogonFakemons/Breezi.png"
+  },
+  "Caribolt": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["grass", "electric"],
+    "spritePath": "/assets/smogonFakemons/Caribolt.png"
+  },
+  "Cawmodore": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["steel", "flying"],
+    "spritePath": "/assets/smogonFakemons/Cawmodore.png"
+  },
+  "Chromera": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["dark", "normal"],
+    "spritePath": "/assets/smogonFakemons/Chromera.png"
+  },
+  "Chuggalong": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["dragon", "poison"],
+    "spritePath": "/assets/smogonFakemons/Chuggalong.png"
+  },
+  "Colossoil": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["ground", "dark"],
+    "spritePath": "/assets/smogonFakemons/Colossoil.png"
+  },
+  "Coribalis": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "bug"],
+    "spritePath": "/assets/smogonFakemons/Coribalis.png"
+  },
+  "Cresceidon": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "fairy"],
+    "spritePath": "/assets/smogonFakemons/Cresceidon.png"
+  },
+  "Crucibelle": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["rock", "poison"],
+    "spritePath": "/assets/smogonFakemons/Crucibelle.png"
+  },
+  "Crucibelle-Mega": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["rock", "poison"],
+    "spritePath": "/assets/smogonFakemons/Crucibelle-Mega.png"
+  },
+  "Cyclohm": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["electric", "dragon"],
+    "spritePath": "/assets/smogonFakemons/Cyclohm.png"
+  },
+  "Duohm": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["electric", "dragon"],
+    "spritePath": "/assets/smogonFakemons/Duohm.png"
+  },
+  "Equilibra": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["steel", "ground"],
+    "spritePath": "/assets/smogonFakemons/Equilibra.png"
+  },
+  "Fidgit": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["poison", "ground"],
+    "spritePath": "/assets/smogonFakemons/Fidgit.png"
+  },
+  "Flarelm": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fire", "grass"],
+    "spritePath": "/assets/smogonFakemons/Flarelm.png"
+  },
+  "Hemogoblin": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fairy", "fire"],
+    "spritePath": "/assets/smogonFakemons/Hemogoblin.png"
+  },
+  "Jumbao": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["grass", "fairy"],
+    "spritePath": "/assets/smogonFakemons/Jumbao.png"
+  },
+  "Kerfluffle": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fairy", "fighting"],
+    "spritePath": "/assets/smogonFakemons/Kerfluffle.png"
+  },
+  "Kitsunoh": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["ghost", "steel"],
+    "spritePath": "/assets/smogonFakemons/Kitsunoh.png"
+  },
+  "Krilowatt": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["electric", "water"],
+    "spritePath": "/assets/smogonFakemons/Krilowatt.png"
+  },
+  "Malaconda": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["dark", "grass"],
+    "spritePath": "/assets/smogonFakemons/Malaconda.png"
+  },
+  "Miasmaw": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["bug", "dragon"],
+    "spritePath": "/assets/smogonFakemons/Miasmaw.png"
+  },
+  "Mollux": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fire", "poison"],
+    "spritePath": "/assets/smogonFakemons/Mollux.png"
+  },
+  "Naviathan": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "steel"],
+    "spritePath": "/assets/smogonFakemons/Naviathan.png"
+  },
+  "Necturna": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["grass", "ghost"],
+    "spritePath": "/assets/smogonFakemons/Necturna.png"
+  },
+  "Pajantom": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["dragon", "ghost"],
+    "spritePath": "/assets/smogonFakemons/Pajantom.png"
+  },
+  "Plasmanta": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["electric", "poison"],
+    "spritePath": "/assets/smogonFakemons/Plasmanta.png"
+  },
+  "Pluffle": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fairy"],
+    "spritePath": "/assets/smogonFakemons/Pluffle.png"
+  },
+  "Pyroak": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fire", "grass"],
+    "spritePath": "/assets/smogonFakemons/Pyroak.png"
+  },
+  "Rebble": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["rock"],
+    "spritePath": "/assets/smogonFakemons/Rebble.png"
+  },
+  "Revenankh": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["ghost", "fighting"],
+    "spritePath": "/assets/smogonFakemons/Revenankh.png"
+  },
+  "Saharaja": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["ground"],
+    "spritePath": "/assets/smogonFakemons/Saharaja.png"
+  },
+  "Scattervein": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fairy"],
+    "spritePath": "/assets/smogonFakemons/Scattervein.png"
+  },
+  "Scratchet": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["normal", "fighting"],
+    "spritePath": "/assets/smogonFakemons/Scratchet.png"
+  },
+  "Smokomodo": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fire", "ground"],
+    "spritePath": "/assets/smogonFakemons/Smokomodo.png"
+  },
+  "Snaelstrom": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "bug"],
+    "spritePath": "/assets/smogonFakemons/Snaelstrom.png"
+  },
+  "Stratagem": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["rock"],
+    "spritePath": "/assets/smogonFakemons/Stratagem.png"
+  },
+  "Syclant": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["ice", "bug"],
+    "spritePath": "/assets/smogonFakemons/Syclant.png"
+  },
+  "Tactite": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["rock"],
+    "spritePath": "/assets/smogonFakemons/Tactite.png"
+  },
+  "Tomohawk": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["flying", "fighting"],
+    "spritePath": "/assets/smogonFakemons/Tomohawk.png"
+  },
+  "Venomicon": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["poison", "flying"],
+    "spritePath": "/assets/smogonFakemons/Venomicon.png"
+  },
+  "Venomicon-Epilogue": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["poison", "flying"],
+    "spritePath": "/assets/smogonFakemons/Venomicon-Epilogue.png"
+  },
+  "Volkraken": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["water", "fire"],
+    "spritePath": "/assets/smogonFakemons/Volkraken.png"
+  },
+  "Voodoom": // Pokemon Fanmade
+  {
+    "apiKeyPokeAPI": null,
+    "isFakemon": true,
+    "typesPkm": ["fighting", "dark"],
+    "spritePath": "/assets/smogonFakemons/Voodoom.png"
+  }
+};
+
+// -------------- PARCHES NOMBRES - FIN --------------

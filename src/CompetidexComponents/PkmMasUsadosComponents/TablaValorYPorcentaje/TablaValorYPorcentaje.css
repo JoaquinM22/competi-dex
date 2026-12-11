@@ -1,0 +1,260 @@
+/** src\CompetidexComponents\PkmMasUsadosComponents\TablaValorYPorcentaje\TablaValorYPorcentaje.css */
+
+.tablaValorYPorcentajeComponent {
+    background: var(--panel, #1f2227);
+    border: 1px solid #4d5563;
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.tablaValorYPorcentajeComponent-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tablaValorYPorcentajeComponent-table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    margin: 0;
+    color: #ffffff;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.tablaValorYPorcentajeComponent-table th,
+.tablaValorYPorcentajeComponent-table td {
+    width: 33.3333%;
+}
+
+.tablaValorYPorcentajeComponent-table--ability th,
+.tablaValorYPorcentajeComponent-table--ability td {
+    width: 50%;
+}
+
+.tablaValorYPorcentajeComponent-table--type th,
+.tablaValorYPorcentajeComponent-table--type td {
+    width: 50%;
+}
+
+.tablaValorYPorcentajeComponent-typeNameCell {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.tablaValorYPorcentajeComponent-typeWrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 3px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+.tablaValorYPorcentajeComponent-typeWrap .tipo-boton {
+    flex: 0 1 auto;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.tablaValorYPorcentajeComponent-table th {
+    padding: 8px 10px;
+    background: #2a2e35;
+    color: #ffd700;
+    /* font-size: 0.82rem; */
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.tablaValorYPorcentajeComponent-table th + th,
+.tablaValorYPorcentajeComponent-table td + td {
+    border-left: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.tablaValorYPorcentajeComponent-table tbody tr {
+    background-color: #1f2329;
+    transition: background-color 0.12s;
+}
+
+.tablaValorYPorcentajeComponent-table tbody tr:nth-child(even) {
+    background-color: #242a32;
+}
+
+.tablaValorYPorcentajeComponent-table tbody tr:hover {
+    background-color: rgba(255, 215, 0, 0.12);
+}
+
+.tablaValorYPorcentajeComponent-table td {
+    padding: 8px 12px;
+    background-color: inherit;
+    background-clip: padding-box;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tablaValorYPorcentajeComponent-noData {
+    padding: 18px 12px !important;
+    color: #bbbbbb;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center !important;
+}
+
+.tablaValorYPorcentajeComponent-table td:first-child {
+    border-radius: 0;
+}
+
+.tablaValorYPorcentajeComponent-table td:last-child {
+    border-radius: 0;
+}
+
+/* .tablaValorYPorcentajeComponent-imageCell {
+    width: 76px;
+} */
+
+.tablaValorYPorcentajeComponent-imageCell > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* max-width: 58px;
+    max-height: 58px; */
+}
+
+.tablaValorYPorcentajeComponent-moveIcon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.tablaValorYPorcentajeComponent-fallbackImage-pokemon {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.tablaValorYPorcentajeComponent-fallbackImage-item {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.tablaValorYPorcentajeComponent-fallbackImage-move {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.tablaValorYPorcentajeComponent-name {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 3px 5px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-sizing: border-box;
+}
+
+.tablaValorYPorcentajeComponent-name.isNavigable {
+    cursor: pointer;
+    text-decoration: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tablaValorYPorcentajeComponent-name.isNavigable:hover {
+    color: #ffd700;
+    filter: brightness(1.08);
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.25), 0 8px 16px rgba(0, 0, 0, 0.22);
+    border-radius: 12px;
+}
+
+.tablaValorYPorcentajeComponent-searchMatch {
+    color: #ffd700;
+    background: rgba(255, 215, 0, 0.22);
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.12);
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.45);
+}
+
+.tablaValorYPorcentajeComponent-name.isNavigable:focus-visible {
+    outline: 2px solid rgba(255, 215, 92, 0.55);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.tablaValorYPorcentajeComponent-name:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.tablaValorYPorcentajeComponent-gender {
+    margin-left: 6px;
+    font-size: 1.15em;
+    vertical-align: middle;
+}
+
+.tablaValorYPorcentajeComponent-gender.male {
+    color: #3498db;
+}
+
+.tablaValorYPorcentajeComponent-gender.female {
+    color: #e74c3c;
+}
+
+.tablaValorYPorcentajeComponent-percentage {
+    width: 33.3333%;
+    color: #ffd700;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+
+    .tablaValorYPorcentajeComponent-table {
+        min-width: 480px;
+    }
+
+    .tablaValorYPorcentajeComponent-table th,
+    .tablaValorYPorcentajeComponent-table td {
+        padding: 6px 4px;
+        font-size: 16px;
+    }
+
+    .tablaValorYPorcentajeComponent-name {
+        font-size: 16px;
+        padding: 2px 3px;
+    }
+
+    .tablaValorYPorcentajeComponent-percentage {
+        font-size: 18px;
+    }
+
+    .tablaValorYPorcentajeComponent-moveIcon {
+        width: 60px;
+        height: 60px;
+    }
+
+}

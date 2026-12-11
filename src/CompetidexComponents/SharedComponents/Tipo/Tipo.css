@@ -35,9 +35,45 @@
   white-space: nowrap;
 }
 
+/* Tipo Astral: fondo arcoíris especial */
+.tipo-boton-stellar {
+  background: conic-gradient(
+    from 0deg,
+    #fcdc00 0deg 20deg,
+    #fcb600 20deg 40deg,
+    #fc671a 40deg 60deg,
+    #f16177 60deg 80deg,
+    #f3b1db 80deg 100deg,
+    #b04ec4 100deg 120deg,
+    #805474 120deg 140deg,
+    #5f504d 140deg 160deg,
+    #c3beb5 160deg 180deg,
+    #72c3d5 180deg 200deg,
+    #93d5e8 200deg 220deg,
+    #1dc1dd 220deg 240deg,
+    #406ca9 240deg 260deg,
+    #0083c2 260deg 280deg,
+    #35d32f 280deg 300deg,
+    #c2d501 300deg 320deg,
+    #cbc594 320deg 340deg,
+    #c6883d 340deg 360deg
+  );
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.28);
+}
+
+@media (min-width: 521px) {
+  
+  .tipo-boton-stellar .tipo-icono {
+    width: 40px;
+    height: 40px;
+  }
+
+}
+
 .tipo-icono {
-  width: 20px;
-  height: 20px;
+  width: 25px;
+  height: 25px;
   flex-shrink: 0;
 }
 
@@ -85,7 +121,7 @@
 
 .tipo-boton.tipo-boton-mini .tipo-icono {
   width: 11px;
-  height: 10px;
+  height: 11px;
   flex-shrink: 0;
 }
 
@@ -98,8 +134,8 @@
 }
 
 .tipo-boton-small .tipo-icono {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
 }
 
 /* Tamaño Medium */

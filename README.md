@@ -14,7 +14,7 @@ La idea del proyecto es crecer con el tiempo. Esta primera versión ya deja una 
 
 ## Componentes principales
 
-La web está organizada en 8 componentes principales:
+La web está organizada en 9 componentes principales:
 
 1. **Objetos**
    - Consulta y búsqueda de ítems del universo Pokémon.
@@ -48,7 +48,14 @@ La web está organizada en 8 componentes principales:
    - Muestra en tiempo real el impacto de cada ajuste sobre las características.
    - Permite exportar el resultado final en una imagen PNG.
 
-8. **Buscador Avanzado**
+8. **Pokémon Más Usados**
+   - Permite filtrar por Generación y por Tier (OU, UU, Uber, etc).
+   - De la combinación elegida muestra todos los Pokémon ordenados por uso y de forma paginada.
+   - Permite filtrar el listado por un Pokémon específico para encontrar rápidamente la tarjeta que se desea consultar.
+   - Al hacer click sobre una tarjeta muestra un resumen detallado del Pokémon, incluyendo builds más utilizadas, porcentajes de uso, compañeros mas frecuentes, entre otros datos.
+   - Los datos provienen de [Smogon](https://www.smogon.com/) y se actualizan mensualmente.
+
+9. **Buscador Avanzado**
    - Permite ver por separado en tabs Pokémon, Movimientos, Habilidades y Objetos.
    - Cada sección cuenta con listados paginados, datos básicos y tarjetas con información resumida.
    - Incluye filtros por diversos atributos y permite combinarlos con ordenamientos.

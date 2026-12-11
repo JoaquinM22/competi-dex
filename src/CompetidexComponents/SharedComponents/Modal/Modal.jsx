@@ -5,7 +5,14 @@ import { createPortal } from "react-dom";
 import { IoMdClose } from "react-icons/io";
 import "./Modal.css";
 
-export default function Modal({ open, title, onClose, children, modalStyle })
+export default function Modal({
+    open,
+    title,
+    onClose,
+    children,
+    modalStyle,
+    closeOnlyWithButton = false
+})
 {
     useEffect(() =>
     {
@@ -13,7 +20,7 @@ export default function Modal({ open, title, onClose, children, modalStyle })
 
         function onKey(e)
         {
-            if (e.key === "Escape") onClose && onClose();
+            if (e.key === "Escape" && !closeOnlyWithButton) onClose && onClose();
         }
 
         document.addEventListener("keydown", onKey);
@@ -31,7 +38,7 @@ export default function Modal({ open, title, onClose, children, modalStyle })
             document.body.classList.remove("modal-open");
         };
 
-    }, [open, onClose]);
+    }, [open, onClose, closeOnlyWithButton]);
 
     if (!open) return null;
 
@@ -40,7 +47,7 @@ export default function Modal({ open, title, onClose, children, modalStyle })
             className="appModalBackdrop"
             onMouseDown={(e) => {
                 e.stopPropagation();
-                onClose && onClose();
+                if (!closeOnlyWithButton) onClose && onClose();
             }}
             role="dialog"
             aria-modal="true"

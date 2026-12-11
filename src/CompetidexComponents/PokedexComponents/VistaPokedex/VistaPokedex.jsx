@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { IoMdMale, IoMdFemale } from "react-icons/io";
+import { IoMdMale, IoMdFemale, IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import { FaLocationArrow } from "react-icons/fa6";
 import { spriteUrl, spriteShinyUrl } from "../../../config/endpoints";
 import { getPokedexDataMetaByPath, getTypeMeta, TYPES_META, formatNumberWithDots } from "../../../utils/competidexMeta";
@@ -1082,8 +1082,10 @@ export default function VistaPokedex()
 
         {/* Muestra Cargando o Tabla con la Pokedex */}
         {loadingDex ? (
-          <div className="pokedexTableOuter pokedexLoadingOuter">
+          <div className="vistaPokedexComponent-emptyBlock">
+
             <LoadingPkm inline />
+
           </div>
         ) : (
           <>
@@ -1191,7 +1193,7 @@ export default function VistaPokedex()
                       disabled={!findMatches.length}
                       title="Anterior (Shift+Enter)"
                     >
-                      ↑
+                      <IoIosArrowUp />
                     </button>
 
                     <button
@@ -1201,7 +1203,7 @@ export default function VistaPokedex()
                       disabled={!findMatches.length}
                       title="Siguiente (Enter)"
                     >
-                      ↓
+                      <IoIosArrowDown />
                     </button>
 
                     <button

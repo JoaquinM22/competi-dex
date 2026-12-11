@@ -170,11 +170,28 @@ export default function VistaPokemon()
 
   }, [pokemonABuscar, obtenerPokemon]);
 
+  function formatPokemonDisplayName(name)
+  {
+    let value = String(name || "").trim();
+
+    value = value
+    .replace(/♂/g, " Macho ")
+    .replace(/♀/g, " Hembra ")
+    .replace(/\bmale\b/gi, " Macho ")
+    .replace(/\bfemale\b/gi, " Hembra ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+    return value;
+  }
+
   // SEO dinámico del Pokémon actualmente abierto
   useEffect(() =>
   {
     const pokemonData = unPokemon?.pokemonData;
-    const displayName = String(pokemonData?.display || pokemonData?.apiName || "").trim();
+    const displayName = formatPokemonDisplayName(
+      pokemonData?.display || pokemonData?.apiName || ""
+    );
 
     if(!displayName || typeof document === "undefined") return;
 

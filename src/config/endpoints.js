@@ -94,3 +94,16 @@ export function itemSpriteUrl(apiName)
   return `${SPRITES_BASE_URL}/sprites/items/${String(apiName || "").trim().toLowerCase()}.png`;
 }
 // ---------------- FUNCIONES PARA SPRITES Y FOTOS - FIN ---------------- 
+
+
+// -------------- ENDPOINTS DE POKEMON MAS USADOS (SMOGON) - INICIO --------------
+
+// Smogon Stats Base URL
+const SMOGON_STATS_BASE_URL = "https://pkmn.github.io/smogon/data/stats";
+
+export const SMOGON_STATS = {
+  index: () => `${SMOGON_STATS_BASE_URL}/index.json`, // Índice de formatos Smogon
+  byFile: (fileName) => `${SMOGON_STATS_BASE_URL}/${fileName}` // Estadísticas de un formato Smogon
+};
+
+// -------------- ENDPOINTS DE POKEMON MAS USADOS (SMOGON) - FIN -------------- 

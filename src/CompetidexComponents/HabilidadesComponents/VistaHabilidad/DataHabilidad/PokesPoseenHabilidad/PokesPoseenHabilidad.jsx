@@ -1,7 +1,7 @@
 //** src\CompetidexComponents\HabilidadesComponents\VistaHabilidad\DataHabilidad\PokesPoseenHabilidad\PokesPoseenHabilidad.js
 
 import React, { useMemo, useRef, useState, useEffect } from "react";
-import { IoMdMale, IoMdFemale } from "react-icons/io";
+import { IoMdMale, IoMdFemale, IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { FaLocationArrow } from "react-icons/fa6";
 import { BiExpandAlt } from "react-icons/bi";
 import { useNavigate } from "react-router-dom";
@@ -707,7 +707,7 @@ export default function PokesPoseenHabilidad({ pokesPoseen = [], title = "Pokém
                     disabled={!findMatches.length}
                     title="Anterior (Shift+Enter)"
                   >
-                    ↑
+                    <IoIosArrowUp />
                   </button>
 
                   <button
@@ -717,7 +717,7 @@ export default function PokesPoseenHabilidad({ pokesPoseen = [], title = "Pokém
                     disabled={!findMatches.length}
                     title="Siguiente (Enter)"
                   >
-                    ↓
+                    <IoIosArrowDown />
                   </button>
 
                   <button
@@ -966,7 +966,7 @@ export default function PokesPoseenHabilidad({ pokesPoseen = [], title = "Pokém
               disabled={!findMatches.length}
               title="Anterior (Shift+Enter)"
             >
-              ↑
+              <IoIosArrowUp />
             </button>
 
             <button
@@ -976,7 +976,7 @@ export default function PokesPoseenHabilidad({ pokesPoseen = [], title = "Pokém
               disabled={!findMatches.length}
               title="Siguiente (Enter)"
             >
-              ↓
+              <IoIosArrowDown />
             </button>
 
             <button

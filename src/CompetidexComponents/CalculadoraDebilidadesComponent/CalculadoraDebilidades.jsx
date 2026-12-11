@@ -14,7 +14,7 @@ import {
 } from "../../utils/competidexMeta";
 import "./CalculadoraDebilidades.css";
 
-const ALL_TYPES = Object.keys(TYPES_META).filter((k) => k !== "unknown" && k !== "ninguno");
+const ALL_TYPES = Object.keys(TYPES_META).filter((k) => k !== "unknown" && k !== "ninguno" && k !== "stellar");
 const ALL_ABILITIES = Object.keys(ABILITIES_WITH_EFFECT_META).filter((k) => k !== "unknown");
 
 function hexToRgba(hex, a)

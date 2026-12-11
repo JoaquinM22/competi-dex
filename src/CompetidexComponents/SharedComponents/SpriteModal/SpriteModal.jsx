@@ -31,7 +31,9 @@ export default function SpriteModal({
   altText,
   thumbSize = 150,
   disableModal = false,
-  backgrounColorSpriteContainer = undefined
+  backgrounColorSpriteContainer = undefined,
+  isFakemon = false,
+  spritePath = ""
 })
 {
   const [open, setOpen] = useState(false);
@@ -97,7 +99,7 @@ export default function SpriteModal({
     setDlOpen(false);
     preloadCachedImage(SHINY_ICON_IMG);
 
-  }, [id, normalUrl, shinyUrl, altText]);
+  }, [id, normalUrl, shinyUrl, altText, isFakemon, spritePath]);
 
   useEffect(() =>
   {
@@ -123,8 +125,13 @@ export default function SpriteModal({
   }, [dlOpen]);
 
   const spriteId = Number(id);
-  const resolvedNormalUrl = String(normalUrl || "").trim() || (Number.isFinite(spriteId) && spriteId > 0 ? spriteUrl(spriteId) : "");
-  const resolvedShinyUrl = String(shinyUrl || "").trim() || (Number.isFinite(spriteId) && spriteId > 0 ? spriteShinyUrl(spriteId) : "");
+  const resolvedFakemonSpritePath = isFakemon ? String(spritePath || "").trim() : "";
+  const resolvedNormalUrl = isFakemon
+    ? resolvedFakemonSpritePath
+    : (String(normalUrl || "").trim() || (Number.isFinite(spriteId) && spriteId > 0 ? spriteUrl(spriteId) : ""));
+  const resolvedShinyUrl = isFakemon
+    ? ""
+    : (String(shinyUrl || "").trim() || (Number.isFinite(spriteId) && spriteId > 0 ? spriteShinyUrl(spriteId) : ""));
 
   const hasNormalUrl = !!String(resolvedNormalUrl || "").trim();
   const hasShinyUrl = !!String(resolvedShinyUrl || "").trim();
@@ -379,9 +386,9 @@ export default function SpriteModal({
                 type="button"
                 className={"spriteBtn " + (isShiny ? "active" : "")}
                 onClick={() => setIsShiny(!isShiny)}
-                disabled={isDownloading || (!hasNormalUrl && !hasShinyUrl)}
-                title="Alternar shiny"
-                aria-label="Alternar shiny"
+                disabled={isFakemon || isDownloading || (!hasNormalUrl && !hasShinyUrl)}
+                title={isFakemon ? "Shiny no disponible" : "Alternar shiny"}
+                aria-label={isFakemon ? "Shiny no disponible" : "Alternar shiny"}
               >
                 <img src={SHINY_ICON_IMG} alt="Shiny" className="spriteShinyIcon" />
               </button>

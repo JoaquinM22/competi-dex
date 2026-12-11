@@ -12,6 +12,7 @@ import {
   abilityRoute,
   itemRoute,
   pokedexRoute,
+  pkmMasUsadosRoute,
 
   advancedPokemonSearchRoute,
   advancedMovesSearchRoute,
@@ -36,6 +37,7 @@ import Inicio from "./CompetidexComponents/Inicio/Inicio";
 import VistaPokedex from "./CompetidexComponents/PokedexComponents/VistaPokedex/VistaPokedex";
 import CalculadoraDebilidades from "./CompetidexComponents/CalculadoraDebilidadesComponent/CalculadoraDebilidades";
 import VistaCalculadoraCaracteristicas from "./CompetidexComponents/CalculadoraDeCaracteristicasComponents/VistaCalculadoraCaracteristicas";
+import VistaPkmMasUsados from "./CompetidexComponents/PkmMasUsadosComponents/VistaPkmMasUsados";
 import VistaBuscadorAvanzado from "./CompetidexComponents/BuscadorAvanzadoComponents/VistaBuscadorAvanzado";
 
 import NavBarPkm from "./CompetidexComponents/NavBarPkm/NavBarPkm";
@@ -178,6 +180,9 @@ export default function App()
 
                           {/* Calculadora de Caracteristicas */}
                           <Route path={ROUTES.STATS_PKM_CALCULATOR} element={<VistaCalculadoraCaracteristicas />} />
+
+                          {/* Pokémon Más Usados */}
+                          <Route path={pkmMasUsadosRoute()} element={<VistaPkmMasUsados />} />
 
                           {/* Buscador Avanzado */}
                           <Route path={ROUTES.ADVANCED_SEARCH} element={<Navigate to={getInitialAdvancedSearchRoute()} replace />} />

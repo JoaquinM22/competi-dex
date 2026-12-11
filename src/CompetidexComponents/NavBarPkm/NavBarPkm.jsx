@@ -9,9 +9,11 @@ import {
   itemRoute,
   abilityRoute,
   moveRoute,
+  pkmMasUsadosRoute,
   advancedPokemonSearchRoute
 } from "../../utils/competidexRoutes";
-import { ADVANCED_SEARCH_SESSION_STORAGE_KEY } from "../../utils/competidexMeta";
+import { ADVANCED_SEARCH_SESSION_STORAGE_KEY, SMOGON_LOGO } from "../../utils/competidexMeta";
+import { preloadCachedImage } from "../../utils/competidexImgCache";
 import { useItems } from "../ItemsComponents/ItemsProvider";
 import { useAbilities } from "../HabilidadesComponents/AbilitiesProvider";
 import { useMoves } from "../MovimientosComponents/MovesProvider";
@@ -48,6 +50,13 @@ function getLastAdvancedPokemonSearchRoute()
     }
 }
 
+function getNavButtonTitle(title)
+{
+    const titleNormalized = String(title || "").trim();
+
+    return `Ir al Módulo "${titleNormalized}"`;
+}
+
 export default function NavBarPkm()
 {
     // Fuerza re-render del navbar cuando cambia la ruta
@@ -55,6 +64,10 @@ export default function NavBarPkm()
     const pathname = String(location.pathname || "");
     const [mobileOpen, setMobileOpen] = useState(false);
 
+    useEffect(() =>
+    {
+        preloadCachedImage(SMOGON_LOGO);
+    }, []);
 
     useEffect(() =>
     {
@@ -79,7 +92,7 @@ export default function NavBarPkm()
     {
         function onResize()
         {
-            if(window.innerWidth > 1492)
+            if(window.innerWidth > 1680)
             {
                 setMobileOpen(false);
             }
@@ -169,6 +182,7 @@ export default function NavBarPkm()
     const isPokedexSection = (pathname === `/${ROUTES.POKEDEX}`) || (pathname.startsWith(`/${ROUTES.POKEDEX}/`));
     const isCalculatorSection = (pathname === `/${ROUTES.DYR_CALCULATOR}`);
     const isStatsCalculatorSection = (pathname === `/${ROUTES.STATS_PKM_CALCULATOR}`);
+    const isPkmMasUsadosSection = (pathname === `/${ROUTES.PKM_MAS_USADOS}`) || (pathname.startsWith(`/${ROUTES.PKM_MAS_USADOS}/`));
     const isAdvancedPkmSearchSection = (pathname === `/${ROUTES.ADVANCED_SEARCH}`) || (pathname.startsWith(`/${ROUTES.ADVANCED_SEARCH}/`));
     const toAdvancedSearch = getLastAdvancedPokemonSearchRoute();
 
@@ -232,6 +246,7 @@ export default function NavBarPkm()
                         end={false}
                         className={"navBtn" + (isItemSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Objetos")}
                     >
                         Objetos
                     </NavLink>
@@ -241,6 +256,7 @@ export default function NavBarPkm()
                         end={false}
                         className={"navBtn" + (isAbilitySection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Habilidades")}
                     >
                         Habilidades
                     </NavLink>
@@ -250,6 +266,7 @@ export default function NavBarPkm()
                         end={false}
                         className={"navBtn" + (isMoveSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Movimientos")}
                     >
                         Movimientos
                     </NavLink>
@@ -258,19 +275,23 @@ export default function NavBarPkm()
                         to={toPokemon}
                         className={"navBtn" + (isPokemonSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Pokémon")}
                     >
                         Pokémon
                     </NavLink>
 
-                    <PokedexSelector
-                        className={"navBtn" + (isPokedexSection ? " active" : "")}
-                        mobileFlyout={true}
-                    />
+                    <div>
+                        <PokedexSelector
+                            className={"navBtn" + (isPokedexSection ? " active" : "")}
+                            mobileFlyout={true}
+                        />
+                    </div>
 
                     <NavLink
                         to={ROUTES.DYR_CALCULATOR}
                         className={"navBtn" + (isCalculatorSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Calculadora de Debilidades y Resistencias")}
                     >
                         Calculadora de Debilidades y Resistencias
                     </NavLink>
@@ -279,14 +300,38 @@ export default function NavBarPkm()
                         to={ROUTES.STATS_PKM_CALCULATOR}
                         className={"navBtn" + (isStatsCalculatorSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Calculadora de Características")}
                     >
                         Calculadora de Características
+                    </NavLink>
+
+                    <NavLink
+                        to={pkmMasUsadosRoute()}
+                        className={"navBtn" + (isPkmMasUsadosSection ? " active" : "")}
+                        onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Pokémon Más Usados")}
+                    >
+                        <span className="navBarComponent-pkmMasUsadosLinkContent">
+                            
+                            {/* Titulo */}
+                            <span>Pokémon Más Usados</span>
+
+                            {/* Logo */}
+                            <img
+                                className="navBarComponent-smogonLogo"
+                                src={SMOGON_LOGO}
+                                alt="Logo de Smogon"
+                                title="Logo de Smogon"
+                            />
+
+                        </span>
                     </NavLink>
 
                     <NavLink
                         to={toAdvancedSearch}
                         className={"navBtn ultimoNavBtn" + (isAdvancedPkmSearchSection ? " active" : "")}
                         onClick={closeMobileMenu}
+                        title={getNavButtonTitle("Buscador Avanzado")}
                     >
                         Buscador Avanzado
                     </NavLink>
@@ -302,6 +347,7 @@ export default function NavBarPkm()
                     to={toItem}
                     end={false}
                     className={"navBtn" + (isItemSection ? " active" : "")}
+                    title={getNavButtonTitle("Objetos")}
                 >
                     Objetos
                 </NavLink>
@@ -310,6 +356,7 @@ export default function NavBarPkm()
                     to={toHab}
                     end={false}
                     className={"navBtn" + (isAbilitySection ? " active" : "")}
+                    title={getNavButtonTitle("Habilidades")}
                 >
                     Habilidades
                 </NavLink>
@@ -318,6 +365,7 @@ export default function NavBarPkm()
                     to={toMov}
                     end={false}
                     className={"navBtn" + (isMoveSection ? " active" : "")}
+                    title={getNavButtonTitle("Movimientos")}
                 >
                     Movimientos
                 </NavLink>
@@ -325,15 +373,19 @@ export default function NavBarPkm()
                 <NavLink
                     to={toPokemon}
                     className={"navBtn" + (isPokemonSection ? " active" : "")}
+                    title={getNavButtonTitle("Pokémon")}
                 >
                     Pokémon
                 </NavLink>
 
-                <PokedexSelector className={"navBtn" + (isPokedexSection ? " active" : "")} />
+                <div>
+                    <PokedexSelector className={"navBtn" + (isPokedexSection ? " active" : "")} />
+                </div>
 
                 <NavLink
                     to={ROUTES.DYR_CALCULATOR}
                     className={"navBtn" + (isCalculatorSection ? " active" : "")}
+                    title={getNavButtonTitle("Calculadora de Debilidades y Resistencias")}
                 >
                     Calculadora de Debilidades y Resistencias
                 </NavLink>
@@ -341,13 +393,36 @@ export default function NavBarPkm()
                 <NavLink
                     to={ROUTES.STATS_PKM_CALCULATOR}
                     className={"navBtn" + (isStatsCalculatorSection ? " active" : "")}
+                    title={getNavButtonTitle("Calculadora de Características")}
                 >
                     Calculadora de Características
                 </NavLink>
 
                 <NavLink
+                    to={pkmMasUsadosRoute()}
+                    className={"navBtn" + (isPkmMasUsadosSection ? " active" : "")}
+                    title={getNavButtonTitle("Pokémon Más Usados")}
+                >
+                    <span className="navBarComponent-pkmMasUsadosLinkContent">
+                        
+                        {/* Titulo */}
+                        <span>Pokémon Más Usados</span>
+
+                        {/* Logo */}
+                        <img
+                            className="navBarComponent-smogonLogo"
+                            src={SMOGON_LOGO}
+                            alt="Logo de Smogon"
+                            title="Logo de Smogon"
+                        />
+
+                    </span>
+                </NavLink>
+
+                <NavLink
                     to={toAdvancedSearch}
                     className={"navBtn ultimoNavBtn" + (isAdvancedPkmSearchSection ? " active" : "")}
+                    title={getNavButtonTitle("Buscador Avanzado")}
                 >
                     Buscador Avanzado
                 </NavLink>

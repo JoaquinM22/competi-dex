@@ -43,6 +43,10 @@ const ROUTE_SEO = {
     title: "Calculadora de Caracteristicas | Competidex",
     description: "Calcula las características finales de un Pokémon en base al nivel, naturaleza, EVs e IVs o Puntos de Característica."
   },
+   [`/${ROUTES.PKM_MAS_USADOS}`]: {
+    title: "Pokémon Más Usados | Competidex",
+    description: "Consulta los Pokémon más usados de Smogon por generación y tier, con sus porcentajes de uso, movimientos, objetos, compañeros y builds competitivas."
+  },
   [`/${ROUTES.ADVANCED_SEARCH}`]: {
     title: "Buscador Avanzado | Competidex",
     description: "Explora de forma paginada Pokémon, objetos, habilidades y movimientos combinando filtros y ordenamientos."
@@ -84,6 +88,12 @@ function getSeoForPath(normalizedPath)
   if(normalizedPath.startsWith(`${advancedSearchPath}/`))
   {
     return ROUTE_SEO[advancedSearchPath] || DEFAULT_SEO;
+  }
+
+  const mostUsedPokemonPath = `/${ROUTES.PKM_MAS_USADOS}`;
+  if(normalizedPath.startsWith(`${mostUsedPokemonPath}/`))
+  {
+    return ROUTE_SEO[mostUsedPokemonPath] || DEFAULT_SEO;
   }
 
   return DEFAULT_SEO;

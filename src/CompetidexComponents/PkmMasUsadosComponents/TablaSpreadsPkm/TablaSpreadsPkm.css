@@ -1,0 +1,171 @@
+/** src\CompetidexComponents\PkmMasUsadosComponents\TablaSpreadsPkm\TablaSpreadsPkm.css */
+
+.tablaSpreadsPkmComponent {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    border: 1px solid #4d5563;
+    border-radius: 12px;
+    background: var(--panel, #1f2227);
+    box-sizing: border-box;
+}
+
+.tablaSpreadsPkmComponent-scroll {
+    width: 100%;
+    overflow: visible;
+}
+
+.tablaSpreadsPkmComponent-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}
+
+.tablaSpreadsPkmComponent-table th,
+.tablaSpreadsPkmComponent-table td {
+    width: 12.5%;
+    padding: 8px 7px;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.tablaSpreadsPkmComponent-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #2a2e35;
+    color: #ffd700;
+    /* font-size: 14px; */
+    font-weight: bold;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.tablaSpreadsPkmComponent-table thead th:first-child {
+    border-top-left-radius: 11px;
+}
+
+.tablaSpreadsPkmComponent-table thead th:last-child {
+    border-top-right-radius: 11px;
+}
+
+.tablaSpreadsPkmComponent-table th + th,
+.tablaSpreadsPkmComponent-table td + td {
+    border-left: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.tablaSpreadsPkmComponent-table tbody tr {
+    background-color: #1f2329;
+    transition: background-color 0.12s;
+}
+
+.tablaSpreadsPkmComponent-table tbody tr:nth-child(even) {
+    background-color: #242a32;
+}
+
+.tablaSpreadsPkmComponent-table tbody tr:hover {
+    background-color: rgba(255, 215, 0, 0.12);
+}
+
+.tablaSpreadsPkmComponent-table td {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    /* font-size: 16px; */
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.tablaSpreadsPkmComponent-natureCell {
+    line-height: 1.25;
+}
+
+.tablaSpreadsPkmComponent-natureLabel {
+    display: block;
+    color: #ffffff;
+}
+
+.tablaSpreadsPkmComponent-natureDetails {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 4px;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.tablaSpreadsPkmComponent-natureUp,
+.tablaSpreadsPkmComponent-statUp {
+    color: #ff4d5f;
+}
+
+.tablaSpreadsPkmComponent-natureDown,
+.tablaSpreadsPkmComponent-statDown {
+    color: #42b9ff;
+}
+
+.tablaSpreadsPkmComponent-natureNeutral {
+    display: block;
+    margin-top: 3px;
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+.tablaSpreadsPkmComponent-natureSeparator {
+    color: #ffffff;
+}
+
+.tablaSpreadsPkmComponent-natureIcon {
+    width: 14px;
+    height: 14px;
+    vertical-align: middle;
+}
+
+.tablaSpreadsPkmComponent-natureIcon-up {
+    color: #ff4d5f;
+}
+
+.tablaSpreadsPkmComponent-natureIcon-down {
+    color: #42b9ff;
+    transform: rotate(180deg);
+}
+
+.tablaSpreadsPkmComponent-percentage {
+    color: #ffd700;
+    white-space: nowrap;
+}
+
+.tablaSpreadsPkmComponent-noData {
+    padding: 18px 12px !important;
+    color: #bbbbbb;
+    font-style: italic;
+    font-weight: bold;
+    text-align: center !important;
+}
+
+@media (max-width: 520px) {
+
+    .tablaSpreadsPkmComponent-table {
+        min-width: 900px;
+    }
+
+    .tablaSpreadsPkmComponent-table th,
+    .tablaSpreadsPkmComponent-table td {
+        padding: 6px 5px;
+    }
+
+}

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FaLocationArrow } from "react-icons/fa6";
+import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { preloadCachedImage } from "../../../utils/competidexImgCache";
 import "./AreaLocalizacion.css";
 
@@ -614,12 +615,12 @@ export default function AreaLocalizacion({ areasLocalizacion = [] })
                                         {findMatches.length ? `${findPos + 1}/${findMatches.length}` : "0/0"}
                                     </span>
 
-                                    <button type="button" className="al-findBtn" onClick={() => goFind(-1)} disabled={!findMatches.length}>
-                                        ↑
+                                    <button type="button" className="al-findBtn" onClick={() => goFind(-1)} disabled={!findMatches.length} title="Anterior (Shift+Enter)">
+                                        <IoIosArrowUp aria-hidden="true" />
                                     </button>
 
-                                    <button type="button" className="al-findBtn" onClick={() => goFind(1)} disabled={!findMatches.length}>
-                                        ↓
+                                    <button type="button" className="al-findBtn" onClick={() => goFind(1)} disabled={!findMatches.length} title="Siguiente (Enter)">
+                                        <IoIosArrowDown aria-hidden="true" />
                                     </button>
 
                                     <button type="button" className="al-findBtn clear" onClick={clearFind} disabled={!findText}>

@@ -1,7 +1,7 @@
 //** src\CompetidexComponents\MovimientosComponents\VistaMovimiento\DataMovimiento\PokesAprendenMovimiento\PokesAprendenMovimiento.js
 
 import React, { useMemo, useRef, useState, useEffect } from "react";
-import { IoMdMale, IoMdFemale } from "react-icons/io";
+import { IoMdMale, IoMdFemale, IoIosArrowUp, IoIosArrowDown } from "react-icons/io";
 import { FaLocationArrow } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { BiExpandAlt } from "react-icons/bi";
@@ -508,7 +508,7 @@ export default function PokesAprendenMovimiento({ pokesAprenden = [], title = "P
                       disabled={!findMatches.length}
                       title="Anterior (Shift+Enter)"
                     >
-                      ↑
+                      <IoIosArrowUp />
                     </button>
 
                     <button
@@ -518,7 +518,7 @@ export default function PokesAprendenMovimiento({ pokesAprenden = [], title = "P
                       disabled={!findMatches.length}
                       title="Siguiente (Enter)"
                     >
-                      ↓
+                      <IoIosArrowDown />
                     </button>
 
                     <button
@@ -766,7 +766,7 @@ export default function PokesAprendenMovimiento({ pokesAprenden = [], title = "P
               disabled={!findMatches.length}
               title="Anterior (Shift+Enter)"
             >
-              ↑
+              <IoIosArrowUp />
             </button>
 
             <button
@@ -776,7 +776,7 @@ export default function PokesAprendenMovimiento({ pokesAprenden = [], title = "P
               disabled={!findMatches.length}
               title="Siguiente (Enter)"
             >
-              ↓
+              <IoIosArrowDown />
             </button>
 
             <button

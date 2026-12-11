@@ -10,6 +10,10 @@ import "./NombreIDPkm.css";
 export default function NombreIDPkm({ id, nombre, tipos })
 {
     const tiposArr = Array.isArray(tipos) ? tipos : [];
+    const parsedId = Number(id);
+    const formattedId = Number.isFinite(parsedId) && parsedId > 0
+        ? `#${formatNumberWithDots(parsedId)}`
+        : "#-";
 
     const color1 = getTypeColor(tiposArr[0]) || getTypeColor("unknown") || "#68A090";
     const color2 = tiposArr[1] ? (getTypeColor(tiposArr[1]) || color1) : color1;
@@ -54,7 +58,7 @@ export default function NombreIDPkm({ id, nombre, tipos })
             
             {/* ID Pokémon */}
             <div className="idPkm">
-                <h3>#{formatNumberWithDots(id)}</h3>
+                <h3>{formattedId}</h3>
             </div>
 
             {/* Nombre Pokémon */}

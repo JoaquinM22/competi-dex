@@ -22,6 +22,7 @@ export default function Tipo({
   const meta = getTypeMeta(tipo);
   const label = meta?.labelEs;
   const color = meta?.color;
+  const isStellar = color === "stellarColor";
   const icon = meta?.icon || null;
   const typeKey = String(tipo || "").trim().toLowerCase();
   const advancedSearchTabData = getAdvancedSearchTabConfig(advancedSearchTabKey);
@@ -64,11 +65,11 @@ export default function Tipo({
 
   return (
     <div 
-      className={`${sizeClass} tipo-boton`}
+      className={`${sizeClass} tipo-boton${isStellar ? " tipo-boton-stellar" : ""}`}
       style={{
-        "backgroundColor": color,
+        "backgroundColor": isStellar ? undefined : color,
         "color": "#ffffff",
-        "border": `2px solid ${color}`
+        "border": isStellar ? undefined : `2px solid ${color}`
       }}
       title={`Tipo ${label}`}
     >

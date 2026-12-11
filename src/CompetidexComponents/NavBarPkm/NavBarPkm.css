@@ -49,6 +49,7 @@
 /* Botón base del nav */
 .navBtn {
   display: inline-flex;
+  text-align: center;
   align-items: center;
   justify-content: center;
   padding: 12px 22px;
@@ -75,6 +76,16 @@
 
 .navBarDesktop > .pokedexSelWrap + .navBtn {
   border-left: none;
+}
+
+.navBarDesktop > .navBtn,
+.navBarDesktop > .pokedexSelWrap .navBtn {
+  border-left: none;
+  border-right: 2px solid rgb(68, 68, 68);
+}
+
+.navBarDesktop > :first-child {
+  border-left: 2px solid rgb(68, 68, 68);
 }
 
 /* Hover: gris claro */
@@ -166,6 +177,26 @@
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #555b66 #1f2329;
+}
+
+.navMobileDrawer::-webkit-scrollbar {
+  width: 7px;
+}
+
+.navMobileDrawer::-webkit-scrollbar-track {
+  background: #1f2329;
+}
+
+.navMobileDrawer::-webkit-scrollbar-thumb {
+  background: #555b66;
+  border-radius: 8px;
+  border: 1px solid #1f2329;
+}
+
+.navMobileDrawer::-webkit-scrollbar-thumb:hover {
+  background: #737b88;
 }
 
 .navMobileDrawer.open {
@@ -248,6 +279,12 @@
   background-color: #282c34;
 }
 
+.navMobileLinks .pokedexSelBtn:hover,
+.navMobileLinks .pokedexSelBtn:focus-visible {
+  background-color: #3a3f49;
+  color: #ffe58a;
+}
+
 .navMobileLinks .pokedexSelMenu {
   position: static;
   width: calc(100% - 30px) !important;
@@ -256,7 +293,33 @@
   min-width: 0;
 }
 
-@media (max-width: 1492px) {
+.navBarComponent-smogonLogo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.navBarComponent-pkmMasUsadosLinkContent {
+  display: inline-flex;
+  align-items: center;
+  justify-content:flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.navBarComponent-pkmMasUsadosLinkContent > span {
+  min-width: 0;
+}
+
+.navMobileLinks .navBtn {
+  text-align: left;
+}
+
+@media (max-width: 1680px) {
 
   .navBarDesktop {
     display: none;

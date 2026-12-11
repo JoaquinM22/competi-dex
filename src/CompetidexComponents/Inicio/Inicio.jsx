@@ -24,7 +24,7 @@ export default function Inicio()
                     <p className="inicioComponent-description">
                         Un sitio web sin fines de lucro para consulta de información Pokémon en español.
                         <br></br><br></br>
-                        Con información detallada de <strong>objetos</strong>, <strong>habilidades</strong>, <strong>movimientos</strong> y <strong>Pokémon</strong>, <strong>Pokédex</strong> de todos los juegos, <strong>calculadora de debilidades y resistencias</strong>, <strong>calculadora de características</strong> y un <strong>buscador avanzado</strong> para encontrar todo lo que necesitas.
+                        Con información detallada de <strong>objetos</strong>, <strong>habilidades</strong>, <strong>movimientos</strong> y <strong>Pokémon</strong>, <strong>Pokédex</strong> de todos los juegos, <strong>calculadora de debilidades y resistencias</strong>, <strong>calculadora de características</strong>, <strong>Pokémon Más Usados</strong> según datos de <strong>Smogon</strong> y un <strong>buscador avanzado</strong> para encontrar todo lo que necesitas.
                     </p>
 
                     <br></br><br></br>

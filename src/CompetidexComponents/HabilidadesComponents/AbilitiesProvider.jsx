@@ -764,6 +764,7 @@ export function AbilitiesProvider({ children })
   const value = useMemo(() => ({
     loadingIndex,
     esMapReadyAbilities,
+    abilityMap: abilityMap || {},
     mapVersion,
     abilityOptions,
     advancedAbilitiesItems,

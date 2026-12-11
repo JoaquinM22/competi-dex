@@ -1320,19 +1320,19 @@ const formasRegionales = {
 
     "taurosPaldeaCombate": {
         apiName: "tauros-paldea-combat-breed",
-        display: "Tauros de Paldea variedad Combatiente",
+        display: "Tauros de Paldea Variedad Combatiente",
         spriteId: 10250
     },
 
     "taurosPaldeaFuego": {
         apiName: "tauros-paldea-blaze-breed",
-        display: "Tauros de Paldea variedad ardiente",
+        display: "Tauros de Paldea Variedad Ardiente",
         spriteId: 10251
     },
 
     "taurosPaldeaAgua": {
         apiName: "tauros-paldea-aqua-breed",
-        display: "Tauros de Paldea variedad acuática",
+        display: "Tauros de Paldea Variedad Acuática",
         spriteId: 10252
     }
 
@@ -1351,13 +1351,13 @@ const formasGlobales = {
 
     "necrozmaSolgaleo":{
         apiName: "necrozma-dusk",
-        display: "Necrozma melena crepuscular",
+        display: "Necrozma Melena Crepuscular",
         spriteId: 10155
     },
     
     "necrozmaLunala": {
         apiName: "necrozma-dawn",
-        display: "Necrozma alas del alba",
+        display: "Necrozma Alas del Alba",
         spriteId: 10156
     },
     
@@ -1651,7 +1651,7 @@ const formasGlobales = {
 
     "palafinZero": {
         apiName: "palafin-zero",
-        display: "Palafin Forma ingenua",
+        display: "Palafin Forma Ingenua",
         spriteId: 964
     },
 
@@ -2868,10 +2868,17 @@ const formasMega = {
         types: ["ground", "ghost"]
     },
 
-    "meowsticMega": {
-        apiName: "meowstic-male",
-        display: "Mega-Meowstic",
+    "meowsticMegaMacho": {
+        apiName: "meowstic-male-mega",
+        display: "Mega-Meowstic ♂",
         spriteId: 10314,
+        types: ["psychic"]
+    },
+
+    "meowsticMegaHembra": {
+        apiName: "meowstic-female-mega",
+        display: "Mega-Meowstic ♀",
+        spriteId: 10326,
         types: ["psychic"]
     },
 
@@ -3498,7 +3505,7 @@ export const POKEDEX_FORMS_PATCH =
 
         "floette": [formasGlobales.floette, formasGlobales.floetteEterna, formasMega.floetteEternaMega],
 
-        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMega],
+        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMegaMacho, formasMega.meowsticMegaHembra],
 
         //pyroar formas
 
@@ -3690,8 +3697,6 @@ export const POKEDEX_FORMS_PATCH =
         "heatran": [formasComunes.heatran, formasMega.heatranMega],
 
         "keldeo": [formasGlobales.keldeoBase, formasGlobales.keldeoBrio],
-
-        "heatran": [formasComunes.heatran, formasMega.heatranMega],
 
         "meloetta": [formasGlobales.meloettaLirica, formasGlobales.meloettaDanza],
 
@@ -4953,7 +4958,7 @@ export const POKEDEX_FORMS_PATCH =
 
         "golurk": [formasComunes.golurk, formasMega.golurkMega],
 
-        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMega],
+        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMegaMacho, formasMega.meowsticMegaHembra],
 
         "crabominable": [formasComunes.crabominable, formasMega.crabominableMega],
 
@@ -5196,7 +5201,7 @@ export const POKEDEX_FORMS_PATCH =
         "greninja": [formasComunes.greninja, formasMega.greninjaMega],
         "chesnaught": [formasComunes.chesnaught, formasMega.chesnaughtMega],
         "floette": [formasGlobales.floetteEterna, formasMega.floetteEternaMega],
-        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMega],
+        "meowstic": [formasGlobales.meowsticMacho, formasGlobales.meowsticHembra, formasMega.meowsticMegaMacho, formasMega.meowsticMegaHembra],
         "aegislash": [formasGlobales.aegislashEscudo, formasGlobales.aegislashFilo],
         "malamar": [formasComunes.malamar, formasMega.malamarMega],
         "pyroar": [formasComunes.pyroar, formasMega.pyroarMega],
@@ -5210,7 +5215,7 @@ export const POKEDEX_FORMS_PATCH =
         "golisopod": [formasComunes.golisopod, formasMega.golisopodMega],
         "lycanroc": [formasGlobales.lycanrocDia, formasGlobales.lycanrocNoche, formasGlobales.lycanrocDusk],
         "basculegion": [formasGlobales.basculegionMacho, formasGlobales.basculegionHembra],
-        "qwilfish": [formasComunes.qwilfish, formasRegionales.qwilfishHisui],
+        "qwilfish": [formasComunes.qwilfish],
         "scovillain": [formasComunes.scovillain, formasMega.scovillainMega],
         "glimmora": [formasComunes.glimmora, formasMega.glimmoraMega],
         "palafin": [formasGlobales.palafinZero, formasGlobales.palafinHero],
@@ -5221,7 +5226,23 @@ export const POKEDEX_FORMS_PATCH =
         "golurk": [formasComunes.golurk, formasMega.golurkMega],
         "goodra": [formasComunes.goodra, formasRegionales.goodraHisui],
         "avalugg": [formasComunes.avalugg, formasRegionales.avaluggHisui],
-        "ampharos": [formasComunes.ampharos, formasMega.ampharosMega]
+        "ampharos": [formasComunes.ampharos, formasMega.ampharosMega],
+        "latias": [formasComunes.latias, formasMega.latiasMega],
+        "latios": [formasComunes.latios, formasMega.latiosMega],
+        "heatran": [formasComunes.heatran, formasMega.heatranMega],
+        "tatsugiri": [
+            formasGlobales.tatsugiriCurvado, formasGlobales.tatsugiriLanguido, formasGlobales.tatsugiriRecto,
+            formasMega.tatsugiriCurvadoMega, formasMega.tatsugiriLanguidoMega, formasMega.tatsugiriRectoMega
+        ],
+        "toxtricity": [formasGlobales.toxtricityAgudo, formasGlobales.toxtricityGrave],
+        "indeedee": [formasGlobales.indeedeeMacho, formasGlobales.indeedeeHembra],
+        "squawkabilly": [formasGlobales.squawkabillyVerde, formasGlobales.squawkabillyAzul, formasGlobales.squawkabillyAmarillo, formasGlobales.squawkabillyBlanco],
+        "baxcalibur": [formasComunes.baxcalibur, formasMega.baxcaliburMega],
+        "persian": [formasComunes.persian, formasRegionales.persianAlola],
+        "morpeko": [formasGlobales.morpekoLleno, formasGlobales.morpekoHambre],
+        "maushold": [formasGlobales.mausholdTres, formasGlobales.mausholdCuatro],
+        "mimikyu": [formasGlobales.mimikyuConDisfraz, formasGlobales.mimikyuSinDisfraz]
+
     }
 
 };

@@ -1,0 +1,336 @@
+.genyTierSelectorComponent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #2c313b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+
+}
+
+.genyTierSelectorComponent-selectWrapper {
+  position: relative;
+  display: grid;
+  gap: 5px;
+ /*  flex: 0 0 400px;
+  width: 400px; */
+  width: 350px;
+  max-width: 350px;
+  min-width: 0;
+}
+
+.genyTierSelectorComponent-label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: left;
+  margin-left: 4px;
+  margin-bottom: 2px;
+}
+
+.genyTierSelectorComponent-optionCount {
+  color: #ffd75c;
+}
+
+.genyTierSelectorComponent-selectButton,
+.genyTierSelectorComponent-option,
+.genyTierSelectorComponent-applyButton {
+  font: inherit;
+  font-weight: bold;
+}
+
+.genyTierSelectorComponent-selectButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  padding: 9px 42px 9px 12px;
+  border: 1px solid rgba(255, 215, 92, 0.4);
+  border-radius: 12px;
+  background: #323741;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+}
+
+.genyTierSelectorComponent-selectButton:hover,
+.genyTierSelectorComponent-selectButton.isOpen {
+  background: #383d48;
+  border-color: #f7c948;
+}
+
+.genyTierSelectorComponent-selectButton:disabled,
+.genyTierSelectorComponent-selectButton.isDisabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.genyTierSelectorComponent-selectButton:disabled:hover,
+.genyTierSelectorComponent-selectButton.isDisabled:hover {
+  background: #323741;
+  border-color: rgba(255, 215, 92, 0.4);
+}
+
+.genyTierSelectorComponent-selectValue,
+.genyTierSelectorComponent-optionValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.genyTierSelectorComponent-generationIcon {
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.genyTierSelectorComponent-caret {
+  position: absolute;
+  right: 12px;
+  color: #ffd75c;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.genyTierSelectorComponent-caret.isOpen {
+  transform: rotate(180deg);
+}
+
+.genyTierSelectorComponent-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgba(255, 215, 92, 0.35);
+  border-radius: 12px;
+  background: #2a2a2a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.genyTierSelectorComponent-menuBody {
+  display: grid;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+  scroll-padding: 6px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #5f6675 #232730;
+}
+
+.genyTierSelectorComponent-menuBody::-webkit-scrollbar {
+  width: 10px;
+}
+
+.genyTierSelectorComponent-menuBody::-webkit-scrollbar-track {
+  background: #232730;
+  border-radius: 999px;
+  margin: 10px 0;
+}
+
+.genyTierSelectorComponent-menuBody::-webkit-scrollbar-thumb {
+  background: #5f6675;
+  border-radius: 999px;
+  border: 2px solid #232730;
+}
+
+.genyTierSelectorComponent-menuBody::-webkit-scrollbar-thumb:hover {
+  background: #737b8d;
+}
+
+.genyTierSelectorComponent-option {
+  min-height: 55px;
+  height: auto;
+  padding: 10px 10px;
+  border: 1px solid #50596a;
+  border-radius: 10px;
+  background: #383b3f;
+  color: #f5f7fa;
+  cursor: pointer;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.genyTierSelectorComponent-option:hover,
+.genyTierSelectorComponent-option.selected {
+  border-color: #f7c948;
+  background: #3f4350;
+  color: #ffd700;
+}
+
+.genyTierSelectorComponent-applyButton {
+ /*  width: 135px;
+  flex: 0 0 135px; */
+  max-width: 135px;
+  height: 48px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 92, 0.35);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.05;
+  white-space: normal;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-color: rgba(255, 215, 92, 0.55);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  color: #2c313b;
+  background: #ffd75c;
+}
+
+.genyTierSelectorComponent-applyButton:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: #d5b041;
+}
+
+.genyTierSelectorComponent-applyButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+@media (max-width: 800px) {
+
+  .genyTierSelectorComponent {
+    flex-direction: column;
+  }
+
+  .genyTierSelectorComponent-applyButton {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 6px;
+  }
+
+  .genyTierSelectorComponent-selectButton {
+    align-items: center;
+    min-height: 48px;
+    height: auto;
+    padding-right: 44px;
+  }
+
+  .genyTierSelectorComponent-selectValue {
+    justify-content: flex-start;
+    text-align: center;
+  }
+
+  .genyTierSelectorComponent-caret {
+    right: 12px;
+  }
+
+}
+
+@media (max-width: 423px) {
+
+  .genyTierSelectorComponent {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .genyTierSelectorComponent-selectWrapper {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .genyTierSelectorComponent-applyButton {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 auto;
+    align-self: stretch;
+    margin-top: 6px;
+  }
+
+}
+
+@media (max-width: 350px) {
+  
+  .genyTierSelectorComponent {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-bottom: 10px;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #5f6675 #232730;
+  }
+
+  .genyTierSelectorComponent::-webkit-scrollbar {
+    height: 10px;
+  }
+
+  .genyTierSelectorComponent::-webkit-scrollbar-track {
+    background: #232730;
+    border-radius: 999px;
+    margin: 10px;
+    padding: 10px;
+  }
+
+  .genyTierSelectorComponent::-webkit-scrollbar-thumb {
+    background: #5f6675;
+    border-radius: 999px;
+    border: 2px solid #232730;
+  }
+
+  .genyTierSelectorComponent-selectWrapper {
+    flex: 0 0 auto;
+    width: 350px;
+    min-width: 350px;
+    max-width: 350px;
+  }
+
+  .genyTierSelectorComponent-applyButton {
+    width: 350px !important;
+    min-width: 350px !important;
+    max-width: 350px !important;
+    flex: 0 0 auto;
+    align-self: flex-start;
+  }
+
+}

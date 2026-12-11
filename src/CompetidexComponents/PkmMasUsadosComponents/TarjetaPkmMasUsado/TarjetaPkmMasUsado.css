@@ -1,0 +1,183 @@
+/** src\CompetidexComponents\PkmMasUsadosComponents\TarjetaPkmMasUsado\TarjetaPkmMasUsado.css */
+
+.tarjetaPkmMasUsadoComponent-card {
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+    min-height: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    border-radius: 18px;
+    background: #282c34;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    box-sizing: border-box;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tarjetaPkmMasUsadoComponent-rankingWrapper {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.tarjetaPkmMasUsadoComponent-ranking {
+    font-size: 1.2rem;
+    text-align: left !important;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.65);
+    background-color: rgb(50, 55, 65);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.tarjetaPkmMasUsadoComponent-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+.tarjetaPkmMasUsadoComponent-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.tarjetaPkmMasUsadoComponent-sprite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 124px;
+    max-width: 124px;
+}
+
+.tarjetaPkmMasUsadoComponent-sprite .pokedexSpriteThumb {
+  cursor: pointer !important;
+}
+
+.tarjetaPkmMasUsadoComponent-usage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    flex: 0 1 auto;
+    max-width: 100%;
+    color: #ffd75c;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.tarjetaPkmMasUsadoComponent-usageLabel {
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.tarjetaPkmMasUsadoComponent-usage strong {
+    max-width: 100%;
+    font-size: clamp(1.35rem, 8vw, 1.8rem);
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.tarjetaPkmMasUsadoComponent-info {
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.tarjetaPkmMasUsadoComponent-nameRow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.tarjetaPkmMasUsadoComponent-id {
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.tarjetaPkmMasUsadoComponent-name {
+    max-width: 100%;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-size: 1rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.tarjetaPkmMasUsadoComponent-nameClickable {
+    color: #ffd75c;
+    cursor: pointer;
+    text-shadow: 0 0 6px rgba(255, 215, 92, 0.55);
+}
+
+.tarjetaPkmMasUsadoComponent-nameClickable:hover {
+    color: #ffe58a;
+}
+
+.tarjetaPkmMasUsadoComponent-nameUnavailable {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    cursor: default;
+}
+
+.tarjetaPkmMasUsadoComponent-genderForma {
+    margin-left: 6px;
+    font-size: 1.15em;
+    vertical-align: middle;
+}
+
+.tarjetaPkmMasUsadoComponent-maleForma {
+    color: #3498db;
+}
+
+.tarjetaPkmMasUsadoComponent-femaleForma {
+    color: #e74c3c;
+}
+
+.tarjetaPkmMasUsadoComponent-types {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.tarjetaPkmMasUsadoComponent-types .tipo-boton {
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    
+    .tarjetaPkmMasUsadoComponent-sprite {
+        flex-basis: 110px;
+    }
+
+    .tarjetaPkmMasUsadoComponent-usage strong {
+        font-size: 1.5rem;
+    }
+
+}
